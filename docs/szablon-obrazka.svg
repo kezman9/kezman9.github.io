@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Tło: jeden pogodny kolor, inny niż w sąsiednich kafelkach -->
+  <rect width="320" height="200" fill="#ffc9a3"/>
+  <path d="M-10 160Q80 138 170 156T330 148V210H-10Z" fill="#f29a6b"/>
+  <g stroke="#3b2a20" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Tu jeden duży przedmiot z gry, zamiast tej piłki -->
+    <circle cx="160" cy="100" r="66" fill="#fffaf0"/>
+    <path d="M94 100Q160 130 226 100M160 34Q130 100 160 166" fill="none"/>
+  </g>
+</svg>

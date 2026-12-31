@@ -1,0 +1,37 @@
+[
+  {
+    "id": "czytanie",
+    "nazwa": "Czytanie z kotem",
+    "opis": "Litery, sylaby i pierwsze zdania razem z kotem.",
+    "wiek": 5,
+    "adres": "https://kezman9.github.io/czytanie/"
+  },
+  {
+    "id": "turlanki",
+    "nazwa": "Turlanki",
+    "opis": "Rzuć kostką i narysuj to, co wypadnie.",
+    "wiek": 5,
+    "adres": "https://kezman9.github.io/turlanki/"
+  },
+  {
+    "id": "muzykowanie",
+    "nazwa": "Muzykowanie",
+    "opis": "Zagraj piosenkę na jednym z sześciu instrumentów.",
+    "wiek": 5,
+    "adres": "https://kezman9.github.io/muzykowanie/"
+  },
+  {
+    "id": "tabliczka",
+    "nazwa": "Tabliczka mnożenia",
+    "opis": "Ćwicz mnożenie i dzielenie krok po kroku.",
+    "wiek": 7,
+    "adres": "https://kezman9.github.io/tabliczka/"
+  },
+  {
+    "id": "mojesudoku",
+    "nazwa": "MojeSudoku",
+    "opis": "Łamigłówki z cyframi, od łatwych po trudne.",
+    "wiek": 8,
+    "adres": "https://kezman9.github.io/mojesudoku/"
+  }
+]

@@ -1,0 +1,57 @@
+# Polana: wskazówki dla agentów
+
+Strona startowa z kafelkami gier: https://kezman9.github.io/
+Zwykły HTML, CSS i JavaScript, bez budowania i bez zależności. Publikowany jest katalog `strona/`.
+
+## Jak dodać grę
+
+Zmieniasz dokładnie dwa pliki. HTML, CSS, `app.js` i `sw.js` zostają bez zmian.
+
+Pracujesz w repozytorium gry? Sklonuj Polanę obok (`https://github.com/kezman9/kezman9.github.io`).
+Jeśli nie masz do niej prawa zapisu, dołącz repozytorium do sesji albo poproś o to użytkownika.
+
+1. **Wpis** na końcu `strona/games.json`:
+
+   ```json
+   {
+     "id": "moja-gra",
+     "nazwa": "Moja gra",
+     "opis": "Jedno krótkie zdanie, co się w niej robi.",
+     "wiek": 6,
+     "adres": "https://kezman9.github.io/moja-gra/",
+     "dodano": "2027-01-15"
+   }
+   ```
+
+   | Pole | Zasada |
+   |---|---|
+   | `id` | małe litery bez ogonków, cyfry, myślnik; najlepiej nazwa repozytorium |
+   | `nazwa` | do 24 znaków |
+   | `opis` | jedno zdanie, do 60 znaków |
+   | `wiek` | najniższy wiek, liczba od 5; nie wiesz, zapytaj użytkownika |
+   | `adres` | pełny adres opublikowanej gry, z ukośnikiem na końcu |
+   | `dodano` | dzisiejsza data; przez 30 dni kafelek ma znaczek „Nowe” |
+
+2. **Obrazek** `strona/obrazki/<id>.svg`. Zacznij od kopii `docs/szablon-obrazka.svg`:
+   - `viewBox="0 0 320 200"`, kolorowe tło na całej powierzchni,
+   - kontur `#3b2a20` o grubości 4, zaokrąglone końce, płaskie kolory,
+   - jeden duży przedmiot z gry, czytelny przy szerokości 170 px; możesz dodać zwierzaka ze `strona/zwierzaki/`,
+   - lewy górny róg bez ważnych szczegółów, bo tam pojawia się znaczek,
+   - litery i cyfry jako `path`, bez `<text>`.
+
+3. **Sprawdzenie**: `npm test` (nic nie trzeba instalować), potem `npm run dev` i obejrzenie kafelka na http://localhost:8000 przy 390 px i 1280 px.
+
+4. **Publikacja**: najpierw upewnij się, że adres gry działa, potem commit i push na `main`. Testy muszą przejść, wtedy strona publikuje się sama.
+
+## Powrót z gry do Polany
+
+Każda gra ma na ekranie startowym (nie w trakcie gry) przycisk z domkiem: zwykły link `<a href="https://kezman9.github.io/" aria-label="Wróć do Polany">`, co najmniej 48 × 48 px, w stylu pozostałych przycisków gry.
+
+## Zasady
+
+- Interfejs i dokumentacja po polsku.
+- Cele dotykowe co najmniej 48 px.
+- Wszystkie gry dzielą jedną domenę, a więc `localStorage` i pamięć podręczną. Klucze Polany zaczynają się od `polana:`, a pamięci od `polana-`. Nie usuwaj cudzych.
+- `strona/sw.js` obejmuje zasięgiem całą domenę, więc obsługuje tylko ścieżki Polany. Nowy plik spoza katalogów `obrazki`, `zwierzaki`, `czcionki`, `ikony` dopisz do `STALE`.
+- Strona jest dla rodziny i znajomych: zostaw `noindex` w `index.html`.
+- Nigdy nie commituj `.env` ani tokenów.

@@ -1,0 +1,10 @@
+{
+  "name": "polana",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test testy/*.test.js",
+    "dev": "python3 -m http.server 8000 --directory strona"
+  }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Polana</title>
+  <meta name="description" content="Gry i aplikacje do wspólnej zabawy i nauki.">
+  <!-- Strona dla rodziny i znajomych: wyszukiwarki mają ją pomijać. -->
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="Polana">
+  <meta property="og:description" content="Gry i aplikacje do wspólnej zabawy i nauki.">
+  <meta property="og:image" content="https://kezman9.github.io/ikony/podglad.png">
+  <meta property="og:locale" content="pl_PL">
+  <meta name="theme-color" content="#8fd3ff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101b3d" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/ikony/ikona.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/ikony/ikona-180.png">
+  <link rel="preload" href="/czcionki/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styl.css">
+</head>
+<body>
+  <header>
+    <div class="niebo" aria-hidden="true">
+      <i class="slonce"></i>
+      <svg class="chmury" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice">
+        <path d="M130 120a34 34 0 0 1 8-67 50 50 0 0 1 94-8 38 38 0 0 1 52 34 21 21 0 0 1-4 41Z"/>
+        <path d="M850 84a24 24 0 0 1 6-47 36 36 0 0 1 68-6 27 27 0 0 1 37 25 14 14 0 0 1-3 28Z"/>
+      </svg>
+      <svg class="gwiazdy" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice">
+        <path d="M90 60h0M210 130h0M330 40h0M420 100h0M560 28h0M640 150h0M760 70h0M850 130h0M930 36h0M1090 150h0M1150 50h0M30 160h0M500 170h0"/>
+      </svg>
+      <svg class="las daleki" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice"><path id="las-daleki"/></svg>
+      <svg class="las bliski" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice"><path id="las-bliski"/></svg>
+      <svg class="pagorek" viewBox="0 0 1600 200" preserveAspectRatio="none"><path d="M0 80Q400 0 860 54T1600 40V200H0Z"/></svg>
+    </div>
+    <div class="napis">
+      <h1>Polana</h1>
+      <p>W co dziś gramy?</p>
+    </div>
+    <div class="zwierzaki" aria-hidden="true">
+      <img src="/zwierzaki/krolik.svg" alt="" width="100" height="100">
+      <img src="/zwierzaki/lis.svg" alt="" width="100" height="100">
+      <img src="/zwierzaki/sowa.svg" alt="" width="100" height="100">
+      <img src="/zwierzaki/mis.svg" alt="" width="100" height="100">
+      <img src="/zwierzaki/jez.svg" alt="" width="100" height="100">
+      <img src="/zwierzaki/zaba.svg" alt="" width="100" height="100">
+      <svg class="kloda" viewBox="0 0 700 90" preserveAspectRatio="none">
+        <path class="kora" d="M20 14H660V80H20Q4 47 20 14Z"/>
+        <path class="slad" d="M70 34H210M250 58H400M450 32H560M120 64H180M500 62H610"/>
+        <ellipse class="sloj" cx="660" cy="47" rx="24" ry="33"/><ellipse class="slad" cx="660" cy="47" rx="11" ry="17"/>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <h2 class="ukryte">Lista gier</h2>
+    <ul id="gry"></ul>
+    <p id="blad" hidden>Nie udało się wczytać listy gier. Sprawdź internet i odśwież stronę.</p>
+    <noscript><p>Aby zobaczyć listę gier, włącz w przeglądarce JavaScript.</p></noscript>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
