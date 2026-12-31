@@ -18,6 +18,14 @@
   <link rel="apple-touch-icon" href="/ikony/ikona-180.png">
   <link rel="preload" href="/czcionki/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styl.css">
+  <script>
+    // Pora roku według miesiąca, ustawiana przed pierwszym rysowaniem. Podgląd innej: /?pora=jesien
+    {
+      const pory = ['zima', 'wiosna', 'lato', 'jesien'];
+      const wybrana = new URLSearchParams(location.search).get('pora');
+      document.documentElement.dataset.pora = pory.includes(wybrana) ? wybrana : pory[Math.floor(((new Date().getMonth() + 1) % 12) / 3)];
+    }
+  </script>
 </head>
 <body>
   <header>
@@ -31,24 +39,31 @@
         <path d="M90 60h0M210 130h0M330 40h0M420 100h0M560 28h0M640 150h0M760 70h0M850 130h0M930 36h0M1090 150h0M1150 50h0M30 160h0M500 170h0"/>
       </svg>
       <svg class="las daleki" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice"><path id="las-daleki"/></svg>
-      <svg class="las bliski" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice"><path id="las-bliski"/></svg>
+      <svg class="las bliski" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice"><path id="las-bliski"/><path id="snieg-na-lesie"/></svg>
       <svg class="pagorek" viewBox="0 0 1600 200" preserveAspectRatio="none"><path d="M0 80Q400 0 860 54T1600 40V200H0Z"/></svg>
+      <svg class="kwiaty" viewBox="0 0 1600 110" preserveAspectRatio="xMidYMax slice">
+        <path stroke="#fff" d="M60 60h0M330 84h0M520 40h0M905 88h0M1130 50h0M1390 78h0M1545 46h0"/>
+        <path stroke="#ff9cc0" d="M150 88h0M420 58h0M610 90h0M985 56h0M1230 86h0M1470 54h0"/>
+        <path stroke="#ffe066" d="M240 50h0M690 60h0M820 42h0M1060 84h0M1310 48h0"/>
+      </svg>
+      <div class="opad"></div>
     </div>
     <div class="napis">
       <h1>Polana</h1>
       <p>W co dziś gramy?</p>
     </div>
     <div class="zwierzaki" aria-hidden="true">
-      <img src="/zwierzaki/krolik.svg" alt="" width="100" height="100">
-      <img src="/zwierzaki/lis.svg" alt="" width="100" height="100">
-      <img src="/zwierzaki/sowa.svg" alt="" width="100" height="100">
-      <img src="/zwierzaki/mis.svg" alt="" width="100" height="100">
-      <img src="/zwierzaki/jez.svg" alt="" width="100" height="100">
-      <img src="/zwierzaki/zaba.svg" alt="" width="100" height="100">
+      <img data-glos="krolik" src="/zwierzaki/krolik.svg" alt="" width="100" height="100">
+      <img data-glos="lis" src="/zwierzaki/lis.svg" alt="" width="100" height="100">
+      <img data-glos="sowa" src="/zwierzaki/sowa.svg" alt="" width="100" height="100">
+      <img data-glos="mis" src="/zwierzaki/mis.svg" alt="" width="100" height="100">
+      <img data-glos="jez" src="/zwierzaki/jez.svg" alt="" width="100" height="100">
+      <img data-glos="zaba" src="/zwierzaki/zaba.svg" alt="" width="100" height="100">
       <svg class="kloda" viewBox="0 0 700 90" preserveAspectRatio="none">
         <path class="kora" d="M20 14H660V80H20Q4 47 20 14Z"/>
         <path class="slad" d="M70 34H210M250 58H400M450 32H560M120 64H180M500 62H610"/>
         <ellipse class="sloj" cx="660" cy="47" rx="24" ry="33"/><ellipse class="slad" cx="660" cy="47" rx="11" ry="17"/>
+        <path class="czapa" d="M16 18Q20 4 60 6T180 5T330 7T480 4T600 6T664 14Q650 24 610 20T520 25T420 19T300 26T190 20T90 25T16 18Z"/>
       </svg>
     </div>
   </header>

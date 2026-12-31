@@ -20,6 +20,16 @@
   }
 }
 
+/* Pory roku: bez wpisu obowiązuje lato. */
+[data-pora='wiosna'] { --niebo-dol: #fdeef3; --las-daleki: #bfe5b0; --las-bliski: #86c97a; --trawa: #93d374; --trawa-dol: #6bbb62; }
+[data-pora='jesien'] { --niebo-dol: #fdf0d5; --las-daleki: #f2c879; --las-bliski: #dd8a3f; --trawa: #c9b85a; --trawa-dol: #a99445; }
+[data-pora='zima'] { --niebo-dol: #f3f9fd; --las-daleki: #bcd8e2; --las-bliski: #6fa3ab; --trawa: #eef6fc; --trawa-dol: #c3daec; }
+@media (prefers-color-scheme: dark) {
+  [data-pora='wiosna'] { --niebo-dol: #4a5590; --las-daleki: #2d5070; --las-bliski: #21484f; --trawa: #2a5d48; --trawa-dol: #1c4438; }
+  [data-pora='jesien'] { --niebo-dol: #5b4a78; --las-daleki: #5a4a5c; --las-bliski: #6b4336; --trawa: #55492c; --trawa-dol: #3d3522; }
+  [data-pora='zima'] { --niebo-dol: #44659c; --las-daleki: #3a5a85; --las-bliski: #2a4a68; --trawa: #6f8fb8; --trawa-dol: #48658f; }
+}
+
 * { box-sizing: border-box; min-width: 0; }
 html { background: var(--trawa-dol); -webkit-text-size-adjust: 100%; }
 body {
@@ -49,6 +59,21 @@ header {
 .bliski { height: 58%; fill: var(--las-bliski); }
 .pagorek { bottom: -1px; height: 30%; fill: var(--trawa); }
 @media (prefers-color-scheme: dark) { .chmury { display: none; } .gwiazdy { display: block; } }
+
+.kwiaty { display: none; bottom: 0; height: 26%; stroke-width: 11; stroke-linecap: round; }
+[data-pora='wiosna'] .kwiaty { display: block; }
+#snieg-na-lesie, .czapa { display: none; fill: #fff; stroke: none; }
+[data-pora='zima'] :is(#snieg-na-lesie, .czapa) { display: inline; }
+@media (prefers-color-scheme: dark) { #snieg-na-lesie, .czapa { fill: #d5e3f5; } }
+
+/* Śnieg, liście i płatki. Tylko transform, żeby telefon się nie męczył. */
+.opad i { position: absolute; top: -20px; width: 9px; height: 9px; border-radius: 50%; background: #fff; animation: opad 9s linear infinite; }
+[data-pora='zima'] .opad i { box-shadow: 0 0 0 1px #a9cfe8; }
+[data-pora='wiosna'] .opad i { width: 11px; border-radius: 80% 10% 80% 30%; background: #ff9cc0; }
+[data-pora='jesien'] .opad i { width: 16px; height: 13px; border-radius: 90% 5% 90% 5%; background: #d9622b; }
+[data-pora='jesien'] .opad i:nth-child(3n) { background: #e8a820; }
+[data-pora='jesien'] .opad i:nth-child(3n + 1) { background: #b5402c; }
+@keyframes opad { 50% { transform: translate(26px, 235px) rotate(160deg); } to { transform: translate(-8px, 470px) rotate(330deg); } }
 
 .napis { text-align: center; color: var(--tytul); }
 h1 { margin: 0; font-size: clamp(52px, 10vw, 92px); font-weight: 800; line-height: .95; }
@@ -96,4 +121,4 @@ main { flex: 1; background: linear-gradient(var(--trawa), var(--trawa-dol)); pad
   .znaczek { top: 5px; left: 5px; padding: 0 8px; border-width: 2px; font-size: 13px; }
 }
 @media (max-width: 339px) { #gry li { flex-basis: 100%; } }
-@media (prefers-reduced-motion: reduce) { .gra { transition: none; } .zwierzaki .hop { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .opad { display: none; } .gra { transition: none; } .zwierzaki .hop { animation: none; } }

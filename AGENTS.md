@@ -53,5 +53,7 @@ Każda gra ma na ekranie startowym (nie w trakcie gry) przycisk z domkiem: zwyk�
 - Cele dotykowe co najmniej 48 px.
 - Wszystkie gry dzielą jedną domenę, a więc `localStorage` i pamięć podręczną. Klucze Polany zaczynają się od `polana:`, a pamięci od `polana-`. Nie usuwaj cudzych.
 - `strona/sw.js` obejmuje zasięgiem całą domenę, więc obsługuje tylko ścieżki Polany. Nowy plik spoza katalogów `obrazki`, `zwierzaki`, `czcionki`, `ikony` dopisz do `STALE`.
+- Pora roku zależy od miesiąca (`data-pora` na `<html>`). Każdą obejrzysz przez `/?pora=zima`, `wiosna`, `lato`, `jesien`; kolory są w `styl.css`.
+- Głosy zwierzaków są w `strona/dzwieki.js`, tylko z Web Audio API, bez plików audio.
 - Strona jest dla rodziny i znajomych: zostaw `noindex` w `index.html`.
 - Nigdy nie commituj `.env` ani tokenów.
