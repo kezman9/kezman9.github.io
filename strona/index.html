@@ -19,11 +19,13 @@
   <link rel="preload" href="/czcionki/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styl.css">
   <script>
-    // Pora roku według miesiąca, ustawiana przed pierwszym rysowaniem. Podgląd innej: /?pora=jesien
+    // Pora roku według miesiąca, ustawiana przed pierwszym rysowaniem. Podgląd innej: /?pora=jesien, innego dnia: /?dzien=02-17
     {
       const pory = ['zima', 'wiosna', 'lato', 'jesien'];
-      const wybrana = new URLSearchParams(location.search).get('pora');
-      document.documentElement.dataset.pora = pory.includes(wybrana) ? wybrana : pory[Math.floor(((new Date().getMonth() + 1) % 12) / 3)];
+      const adres = new URLSearchParams(location.search);
+      const wybrana = adres.get('pora');
+      const miesiac = Number(/^(\d\d)-\d\d$/.exec(adres.get('dzien'))?.[1]) || new Date().getMonth() + 1;
+      document.documentElement.dataset.pora = pory.includes(wybrana) ? wybrana : pory[Math.floor((miesiac % 12) / 3)];
     }
   </script>
 </head>
@@ -49,16 +51,16 @@
       <div class="opad"></div>
     </div>
     <div class="napis">
-      <h1>Polana</h1>
-      <p>W co dziś gramy?</p>
+      <h1><span class="ukryte">Polana</span><span aria-hidden="true">P</span><span id="litera-o" aria-hidden="true">o</span><span aria-hidden="true">lana</span></h1>
+      <p id="haslo" role="status">W co dziś gramy?</p>
     </div>
     <div class="zwierzaki" aria-hidden="true">
-      <img data-glos="krolik" src="/zwierzaki/krolik.svg" alt="" width="100" height="100">
-      <img data-glos="lis" src="/zwierzaki/lis.svg" alt="" width="100" height="100">
-      <img data-glos="sowa" src="/zwierzaki/sowa.svg" alt="" width="100" height="100">
-      <img data-glos="mis" src="/zwierzaki/mis.svg" alt="" width="100" height="100">
-      <img data-glos="jez" src="/zwierzaki/jez.svg" alt="" width="100" height="100">
-      <img data-glos="zaba" src="/zwierzaki/zaba.svg" alt="" width="100" height="100">
+      <span class="zwierz" data-glos="krolik"><img src="/zwierzaki/krolik.svg" alt="" width="100" height="100"></span>
+      <span class="zwierz" data-glos="lis"><img src="/zwierzaki/lis.svg" alt="" width="100" height="100"></span>
+      <span class="zwierz" data-glos="sowa"><img src="/zwierzaki/sowa.svg" alt="" width="100" height="100"></span>
+      <span class="zwierz" data-glos="mis"><img src="/zwierzaki/mis.svg" alt="" width="100" height="100"></span>
+      <span class="zwierz" data-glos="jez"><img src="/zwierzaki/jez.svg" alt="" width="100" height="100"></span>
+      <span class="zwierz" data-glos="zaba"><img src="/zwierzaki/zaba.svg" alt="" width="100" height="100"></span>
       <svg class="kloda" viewBox="0 0 700 90" preserveAspectRatio="none">
         <path class="kora" d="M20 14H660V80H20Q4 47 20 14Z"/>
         <path class="slad" d="M70 34H210M250 58H400M450 32H560M120 64H180M500 62H610"/>

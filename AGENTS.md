@@ -54,6 +54,8 @@ Każda gra ma na ekranie startowym (nie w trakcie gry) przycisk z domkiem: zwyk�
 - Wszystkie gry dzielą jedną domenę, a więc `localStorage` i pamięć podręczną. Klucze Polany zaczynają się od `polana:`, a pamięci od `polana-`. Nie usuwaj cudzych.
 - `strona/sw.js` obejmuje zasięgiem całą domenę, więc obsługuje tylko ścieżki Polany. Nowy plik spoza katalogów `obrazki`, `zwierzaki`, `czcionki`, `ikony` dopisz do `STALE`.
 - Pora roku zależy od miesiąca (`data-pora` na `<html>`). Każdą obejrzysz przez `/?pora=zima`, `wiosna`, `lato`, `jesien`; kolory są w `styl.css`.
+- Okazje (litera „o” zmienia się w rysunek, jak Google Doodle) są w `strona/okazje.js`, a rysunki 40 × 40 w `strona/rysunki.js`. Nowa okazja to jeden wiersz w `STALE`, w kolejności dat. Datę najpierw potwierdź w źródle. Podgląd: `/?dzien=02-17`.
+- Repozytorium jest publiczne: nie wpisuj do okazji imion ani urodzin dzieci.
 - Głosy zwierzaków są w `strona/dzwieki.js`, tylko z Web Audio API, bez plików audio.
 - Strona jest dla rodziny i znajomych: zostaw `noindex` w `index.html`.
 - Nigdy nie commituj `.env` ani tokenów.

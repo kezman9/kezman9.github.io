@@ -3,7 +3,7 @@
 // Dlatego obsługuje wyłącznie własne ścieżki i nie rusza cudzych pamięci podręcznych.
 const PAMIEC = 'polana-v1';
 const STALE = [
-  '/', '/styl.css', '/app.js', '/dzwieki.js', '/games.json', '/manifest.webmanifest',
+  '/', '/styl.css', '/app.js', '/dzwieki.js', '/okazje.js', '/rysunki.js', '/games.json', '/manifest.webmanifest',
   '/czcionki/baloo2-latin.woff2', '/czcionki/baloo2-latin-ext.woff2',
   '/ikony/ikona.svg', '/ikony/ikona-192.png',
   ...['krolik', 'lis', 'sowa', 'mis', 'jez', 'zaba'].map((z) => `/zwierzaki/${z}.svg`),
