@@ -5,26 +5,35 @@ import { pokazDzien } from './scena.js';
 
 const sloje = document.getElementById('sloje');
 const panel = document.getElementById('podroz');
-const pole = document.getElementById('podroz-data');
-const naTekst = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const zTekstu = (t) => new Date(...t.split('-').map((n, i) => Number(n) - (i === 1 ? 1 : 0)));
+const dzien = document.getElementById('podroz-dzien');
+const miesiac = document.getElementById('podroz-miesiac');
+
+const ileDni = (m) => new Date(2028, m + 1, 0).getDate(); // rok przestępny, więc luty ma 29 dni
+
+/** Dzień w bieżącym roku. 29 lutego istnieje co cztery lata, wtedy bierzemy najbliższy taki rok. */
+function wTymRoku(m, d) {
+  let rok = new Date().getFullYear();
+  while (new Date(rok, m, d).getMonth() !== m) rok++;
+  return new Date(rok, m, d);
+}
 
 let wybrana = new Date();
 
-function przejdz(data) {
-  const tekst = naTekst(data);
-  if (tekst < pole.min || tekst > pole.max) return;
-  wybrana = data;
-  pole.value = tekst;
-  pokazDzien(data, { odkryj: true });
+function przejdz(m, d) {
+  wybrana = wTymRoku(m, Math.min(d, ileDni(m)));
+  miesiac.selectedIndex = m;
+  dzien.replaceChildren(...Array.from({ length: ileDni(m) }, (_, i) => new Option(i + 1)));
+  dzien.selectedIndex = wybrana.getDate() - 1;
+  pokazDzien(wybrana, { odkryj: true });
 }
+const przejdzDoDaty = (data) => przejdz(data.getMonth(), data.getDate());
 
 function otworz() {
   panel.hidden = false;
   sloje.setAttribute('aria-expanded', 'true');
   document.body.classList.add('w-podrozy');
   scrollTo({ top: 0 });
-  przejdz(new Date());
+  przejdzDoDaty(new Date());
   panel.focus({ preventScroll: true });
 }
 
@@ -38,9 +47,8 @@ function zamknij() {
 
 sloje.addEventListener('click', () => (panel.hidden ? otworz() : zamknij()));
 document.getElementById('podroz-zamknij').addEventListener('click', zamknij);
-document.getElementById('podroz-dzis').addEventListener('click', () => przejdz(new Date()));
-document.getElementById('podroz-wstecz').addEventListener('click', () => przejdz(sasiedniaOkazja(wybrana, -1)));
-document.getElementById('podroz-dalej').addEventListener('click', () => przejdz(sasiedniaOkazja(wybrana, 1)));
-// Niepełna data w trakcie wpisywania ma pustą wartość: wtedy scena zostaje, jaka była.
-pole.addEventListener('change', () => { if (pole.value && pole.validity.valid) przejdz(zTekstu(pole.value)); });
+document.getElementById('podroz-dzis').addEventListener('click', () => przejdzDoDaty(new Date()));
+document.getElementById('podroz-wstecz').addEventListener('click', () => przejdzDoDaty(sasiedniaOkazja(wybrana, -1)));
+document.getElementById('podroz-dalej').addEventListener('click', () => przejdzDoDaty(sasiedniaOkazja(wybrana, 1)));
+for (const lista of [dzien, miesiac]) lista.addEventListener('change', () => przejdz(miesiac.selectedIndex, dzien.selectedIndex + 1));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) zamknij(); });
