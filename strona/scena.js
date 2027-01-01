@@ -1,5 +1,6 @@
 // Wygląd polany w danym dniu: pora roku, rysunek w napisie, czapki i to, co pada z nieba.
 // pokazDzien() można wołać wielokrotnie, za każdym razem ustawia scenę od nowa.
+import { fazaKsiezyca, rysunekKsiezyca } from './ksiezyc.js';
 import { okazjaNa, poraRoku } from './okazje.js';
 import { czapka, czapkaZimowa, rysunek } from './rysunki.js';
 
@@ -7,6 +8,7 @@ const KONFETTI = ['#f0485a', '#ffc21f', '#2aa9f0', '#7ed03c', '#c58af0'];
 const html = document.documentElement;
 const litera = document.getElementById('litera-o');
 const haslo = document.getElementById('haslo');
+const slonce = document.querySelector('.slonce');
 const opad = document.querySelector('.opad');
 export const zwierzaki = [...document.querySelectorAll('.zwierz')];
 const ZWYKLE = haslo.textContent;
@@ -54,6 +56,8 @@ function literaZRysunkiem(okazja) {
 export function pokazDzien(data, { odkryj = false, pora = poraRoku(data) } = {}) {
   const okazja = okazjaNa(data);
   html.dataset.pora = pora;
+  // Faza na wieczór danego dnia. W dzień ten sam element jest słońcem, rysunek pokazuje tylko tryb nocny.
+  slonce.innerHTML = rysunekKsiezyca(fazaKsiezyca(new Date(data.getFullYear(), data.getMonth(), data.getDate(), 21)));
   ustawHaslo(odkryj && okazja ? okazja.tekst : ZWYKLE);
 
   litera.toggleAttribute('data-rysunek', Boolean(okazja));

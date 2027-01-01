@@ -60,6 +60,7 @@ Każda gra ma na ekranie startowym (nie w trakcie gry) przycisk z domkiem: zwyk�
 - Wygląd danego dnia ustawia `pokazDzien()` w `strona/scena.js`. Musi dać się wołać wielokrotnie i niczego nie zostawiać po poprzednim dniu.
 - Repozytorium jest publiczne: nie wpisuj do okazji imion ani urodzin dzieci.
 - Zimą zwierzaki noszą czapki z `ZIMOWE` w `rysunki.js`, chyba że okazja ma własną `czapka`. Żaba celowo jest bez zimowej.
+- Księżyc w trybie nocnym pokazuje prawdziwą fazę z `strona/ksiezyc.js` (widok z Polski).
 - Głosy zwierzaków są w `strona/dzwieki.js`, tylko z Web Audio API, bez plików audio.
 - Strona jest dla rodziny i znajomych: zostaw `noindex` w `index.html`.
 - Nigdy nie commituj `.env` ani tokenów.

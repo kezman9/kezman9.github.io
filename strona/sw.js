@@ -7,7 +7,7 @@
 const WERSJA = 'lokalna';
 const PAMIEC = `polana-${WERSJA}`;
 const STALE = [
-  '/', '/styl.css', '/app.js', '/dodatki.js', '/dzwieki.js', '/okazje.js', '/rysunki.js', '/scena.js', '/podroz.js',
+  '/', '/styl.css', '/app.js', '/dodatki.js', '/dzwieki.js', '/okazje.js', '/rysunki.js', '/scena.js', '/ksiezyc.js', '/podroz.js',
   '/games.json', '/manifest.webmanifest',
   '/czcionki/baloo2-latin.woff2', '/czcionki/baloo2-latin-ext.woff2',
   '/ikony/ikona.svg', '/ikony/ikona-192.png',
