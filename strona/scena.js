@@ -1,7 +1,7 @@
 // Wygląd polany w danym dniu: pora roku, rysunek w napisie, czapki i to, co pada z nieba.
 // pokazDzien() można wołać wielokrotnie, za każdym razem ustawia scenę od nowa.
 import { okazjaNa, poraRoku } from './okazje.js';
-import { czapka, rysunek } from './rysunki.js';
+import { czapka, czapkaZimowa, rysunek } from './rysunki.js';
 
 const KONFETTI = ['#f0485a', '#ffc21f', '#2aa9f0', '#7ed03c', '#c58af0'];
 const html = document.documentElement;
@@ -67,7 +67,9 @@ export function pokazDzien(data, { odkryj = false, pora = poraRoku(data) } = {})
 
   for (const z of zwierzaki) {
     z.querySelector('.czapka')?.remove();
+    // Czapka od święta ma pierwszeństwo przed zimową.
     if (okazja?.czapka) z.insertAdjacentHTML('beforeend', czapka(okazja.czapka));
+    else if (pora === 'zima') z.insertAdjacentHTML('beforeend', czapkaZimowa(z.dataset.glos));
   }
   opad.replaceChildren(...(okazja?.pada || pora !== 'lato' ? platki(okazja) : []));
 }

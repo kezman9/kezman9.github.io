@@ -125,4 +125,20 @@ export const CZAPKI = {
   korona: '<path d="M7 29L5 12L13 19L20 8L27 19L35 12L33 29Z" fill="#ffc21f"/><circle cx="20" cy="23" r="2.500" fill="#e0405a"/>',
   wianek: '<path d="M4 26Q20 16 36 26" fill="none" stroke="#4aa564" stroke-width="5"/>' + [[6, 25, '#ff9cc0'], [13, 22, '#ffd24d'], [20, 20.5, '#fff'], [27, 22, '#ff9cc0'], [34, 25, '#ffd24d']].map(([x, y, k]) => `<circle cx="${x}" cy="${y}" r="3.500" fill="${k}" stroke-width="1.500"/>`).join(''),
 };
+// Zimowe czapki na zwykłe dni: każdy zwierzak ma swoją. Pole 40 × 30 jak wyżej.
+const pompon = (k) => `<circle cx="20" cy="5" r="4.500" fill="${k}"/>`;
+const welniana = (k, sciagacz, wzor) => `<path d="M5 24Q5 7 20 7T35 24Z" fill="${k}"/>${wzor}<rect x="3" y="21" width="34" height="8" rx="4" fill="${sciagacz}"/><path d="M10 23v4M16 23v4M24 23v4M30 23v4" stroke-width="1.200" fill="none"/>`;
+const paski = (k) => `<path d="M8 16.500Q20 12 32 16.500" stroke="${k}" stroke-width="3.500" fill="none"/>`;
+const zygzak = (k) => `<path d="M8.500 17l4-4 4 4 3.500-4 3.500 4 4-4 4 4" stroke="${k}" stroke-width="2.200" fill="none"/>`;
+const kropeczki = (k) => `<g fill="${k}" stroke="none"><circle cx="12" cy="16" r="1.900"/><circle cx="20" cy="13.500" r="1.900"/><circle cx="28" cy="16" r="1.900"/></g>`;
+export const ZIMOWE = {
+  krolik: welniana('#ff8fb0', '#fff', kropeczki('#fff')) + pompon('#fff'),
+  lis: welniana('#2a9d8f', '#f6e7c8', paski('#f6e7c8')) + pompon('#f6e7c8'),
+  sowa: welniana('#8a6bd1', '#ffd24d', zygzak('#ffd24d')) + pompon('#ffd24d'),
+  mis: welniana('#e0404f', '#fff', zygzak('#fff')) + pompon('#fff'),
+  jez: welniana('#3f7fd6', '#bfe3ff', paski('#bfe3ff')) + pompon('#bfe3ff'),
+  zaba: welniana('#ffb02e', '#e0604a', kropeczki('#e0604a')) + pompon('#e0604a'),
+};
+const rama = (klasa, tresc) => `<svg class="czapka ${klasa}" viewBox="0 0 40 30" aria-hidden="true"><g stroke="${T}" stroke-width="1.800" stroke-linejoin="round" stroke-linecap="round">${tresc}</g></svg>`;
+export const czapkaZimowa = (zwierzak) => rama('zimowa', ZIMOWE[zwierzak]);
 export const czapka = (nazwa) => `<svg class="czapka" viewBox="0 0 40 30" aria-hidden="true"><g stroke="${T}" stroke-width="1.800" stroke-linejoin="round" stroke-linecap="round">${CZAPKI[nazwa]}</g></svg>`;

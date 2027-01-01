@@ -99,6 +99,9 @@ h1 { margin: 0; font-size: clamp(52px, 10vw, 92px); font-weight: 800; line-heigh
 .czapka { position: absolute; left: 50%; bottom: var(--glowa, 78%); width: 44%; translate: -50% 0; pointer-events: none; }
 [data-glos='krolik'] { --glowa: 62%; } [data-glos='lis'] { --glowa: 72%; } [data-glos='zaba'] { --glowa: 68%; }
 [data-glos='jez'] { --glowa: 80%; }
+.zimowa { width: var(--szer, 62%); bottom: var(--zima, 70%); }
+[data-glos='krolik'] { --zima: 55%; --szer: 46%; } [data-glos='lis'] { --zima: 64%; --szer: 56%; } [data-glos='sowa'] { --zima: 70%; --szer: 62%; }
+[data-glos='mis'] { --zima: 71%; --szer: 60%; } [data-glos='jez'] { --zima: 68%; --szer: 62%; } [data-glos='zaba'] { --zima: 63%; --szer: 46%; }
 
 .kloda { position: absolute; left: 0; bottom: 0; width: 100%; height: 34%; pointer-events: none; stroke: var(--kreska); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
 /* Słoje na końcu kłody: ukryte wejście do podróży w czasie. Środek zgodny z elipsą .sloj. */
