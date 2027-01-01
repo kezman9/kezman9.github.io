@@ -59,6 +59,7 @@ Każda gra ma na ekranie startowym (nie w trakcie gry) przycisk z domkiem: zwyk�
 - Okazje (litera „o” zmienia się w rysunek, jak Google Doodle) są w `strona/okazje.js`, a rysunki 40 × 40 w `strona/rysunki.js`. Nowa okazja to jeden wiersz w `STALE`, w kolejności dat. Datę najpierw potwierdź w źródle. Podgląd: `/?dzien=02-17` albo ukryty panel „Podróż w czasie”, który otwierają słoje na końcu kłody (`strona/podroz.js`).
 - Wygląd danego dnia ustawia `pokazDzien()` w `strona/scena.js`. Musi dać się wołać wielokrotnie i niczego nie zostawiać po poprzednim dniu.
 - Repozytorium jest publiczne: nie wpisuj do okazji imion ani urodzin dzieci.
+- Zimą zwierzaki noszą czapki z `ZIMOWE` w `rysunki.js`, chyba że okazja ma własną `czapka`. Żaba celowo jest bez zimowej.
 - Głosy zwierzaków są w `strona/dzwieki.js`, tylko z Web Audio API, bez plików audio.
 - Strona jest dla rodziny i znajomych: zostaw `noindex` w `index.html`.
 - Nigdy nie commituj `.env` ani tokenów.
