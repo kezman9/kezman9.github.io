@@ -41,5 +41,13 @@
     "wiek": 6,
     "adres": "https://kezman9.github.io/udawacz/",
     "dodano": "2027-01-01"
+  },
+  {
+    "id": "koci-polow",
+    "nazwa": "Koci Połów",
+    "opis": "Stwórz kota i łów z nim ryby w minigrach.",
+    "wiek": 7,
+    "adres": "https://kezman9.github.io/koci-polow/",
+    "dodano": "2027-01-01"
   }
 ]
