@@ -9,26 +9,22 @@
   --karta: #fffaf0; --tusz: #2f2118; --tusz-cichy: #5f4c3e; --kreska: #3b2a20;
   --tytul: #2f2118; --nowe: #ffcf33;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --niebo-gora: #101b3d; --niebo-dol: #35548a;
-    --slonce: #fdf3cf; --las-daleki: #2a4a74; --las-bliski: #1d3d55;
-    --trawa: #1f4f49; --trawa-dol: #153835;
-    --karta: #2a3b5e; --tusz: #fdf6e6; --tusz-cichy: #cbd5ea; --kreska: #0b1222;
-    --tytul: #fdf6e6;
+:root[data-tryb='noc'] {
+  color-scheme: dark;
+  --niebo-gora: #101b3d; --niebo-dol: #35548a;
+  --slonce: #fdf3cf; --las-daleki: #2a4a74; --las-bliski: #1d3d55;
+  --trawa: #1f4f49; --trawa-dol: #153835;
+  --karta: #2a3b5e; --tusz: #fdf6e6; --tusz-cichy: #cbd5ea; --kreska: #0b1222;
+  --tytul: #fdf6e6;
   }
-}
 
 /* Pory roku: bez wpisu obowiązuje lato. */
 [data-pora='wiosna'] { --niebo-dol: #fdeef3; --las-daleki: #bfe5b0; --las-bliski: #86c97a; --trawa: #93d374; --trawa-dol: #6bbb62; }
 [data-pora='jesien'] { --niebo-dol: #fdf0d5; --las-daleki: #f2c879; --las-bliski: #dd8a3f; --trawa: #c9b85a; --trawa-dol: #a99445; }
 [data-pora='zima'] { --niebo-dol: #f3f9fd; --las-daleki: #bcd8e2; --las-bliski: #6fa3ab; --trawa: #eef6fc; --trawa-dol: #c3daec; }
-@media (prefers-color-scheme: dark) {
-  [data-pora='wiosna'] { --niebo-dol: #4a5590; --las-daleki: #2d5070; --las-bliski: #21484f; --trawa: #2a5d48; --trawa-dol: #1c4438; }
-  [data-pora='jesien'] { --niebo-dol: #5b4a78; --las-daleki: #5a4a5c; --las-bliski: #6b4336; --trawa: #55492c; --trawa-dol: #3d3522; }
-  [data-pora='zima'] { --niebo-dol: #44659c; --las-daleki: #3a5a85; --las-bliski: #2a4a68; --trawa: #6f8fb8; --trawa-dol: #48658f; }
-}
+[data-tryb='noc'][data-pora='wiosna'] { --niebo-dol: #4a5590; --las-daleki: #2d5070; --las-bliski: #21484f; --trawa: #2a5d48; --trawa-dol: #1c4438; }
+[data-tryb='noc'][data-pora='jesien'] { --niebo-dol: #5b4a78; --las-daleki: #5a4a5c; --las-bliski: #6b4336; --trawa: #55492c; --trawa-dol: #3d3522; }
+[data-tryb='noc'][data-pora='zima'] { --niebo-dol: #44659c; --las-daleki: #3a5a85; --las-bliski: #2a4a68; --trawa: #6f8fb8; --trawa-dol: #48658f; }
 
 * { box-sizing: border-box; min-width: 0; }
 html { background: var(--trawa-dol); -webkit-text-size-adjust: 100%; }
@@ -51,27 +47,34 @@ header {
 }
 .niebo { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(var(--niebo-gora), var(--niebo-dol) 85%); }
 .niebo svg { position: absolute; left: 0; width: 100%; }
-.slonce { position: absolute; top: 12%; right: 12%; width: clamp(54px, 9vw, 104px); aspect-ratio: 1; border-radius: 50%; background: var(--slonce); }
+.niebo svg, .opad { pointer-events: none; }
+.slonce:focus-visible { outline: 4px solid #1d6fe0; outline-offset: 3px; }
+.slonce:active { scale: .92; }
+.slonce.wschodzi { animation: wschod .5s ease-out; }
+@keyframes wschod { from { transform: translateY(45%); opacity: 0; } }
+.slonce { padding: 0; border: 0; cursor: pointer; touch-action: manipulation; position: absolute; top: 12%; right: 12%; width: clamp(54px, 9vw, 104px); aspect-ratio: 1; border-radius: 50%; background: var(--slonce); }
 /* Na telefonie w rogu, żeby napis i hasło okazji nie zasłaniały tarczy. */
 @media (max-width: 559px) { .slonce { top: 5%; right: 4%; } }
 /* Księżyc z prawdziwą fazą (ksiezyc.js). Bez rysunku zostaje zwykła tarcza. */
 .slonce svg { display: none; inset: 0; height: 100%; }
 .slonce .ciemna { fill: #2c3a63; stroke: #fdf3cf; stroke-opacity: .28; stroke-width: 1.5; }
 .slonce .jasna { fill: var(--slonce); } .slonce .kratery { fill: #e9dbab; }
-@media (prefers-color-scheme: dark) { .slonce:has(svg) { background: none; } .slonce svg { display: block; } }
+[data-tryb='noc'] .slonce:has(svg) { background: none; }
+[data-tryb='noc'] .slonce svg { display: block; }
 .chmury { top: 0; height: 60%; fill: #fff; opacity: .85; }
 .gwiazdy { display: none; top: 0; height: 60%; stroke: #fff; stroke-width: 5; stroke-linecap: round; }
 .las { bottom: 0; }
 .daleki { height: 74%; fill: var(--las-daleki); }
 .bliski { height: 58%; fill: var(--las-bliski); }
 .pagorek { bottom: -1px; height: 30%; fill: var(--trawa); }
-@media (prefers-color-scheme: dark) { .chmury { display: none; } .gwiazdy { display: block; } }
+[data-tryb='noc'] .chmury { display: none; }
+[data-tryb='noc'] .gwiazdy { display: block; }
 
 .kwiaty { display: none; bottom: 0; height: 26%; stroke-width: 11; stroke-linecap: round; }
 [data-pora='wiosna'] .kwiaty { display: block; }
 #snieg-na-lesie, .czapa { display: none; fill: #fff; stroke: none; }
 [data-pora='zima'] :is(#snieg-na-lesie, .czapa) { display: inline; }
-@media (prefers-color-scheme: dark) { #snieg-na-lesie, .czapa { fill: #d5e3f5; } }
+[data-tryb='noc'] #snieg-na-lesie, [data-tryb='noc'] .czapa { fill: #d5e3f5; }
 
 /* Śnieg, liście i płatki. Tylko transform, żeby telefon się nie męczył. */
 .opad i { position: absolute; top: -20px; width: 9px; height: 9px; border-radius: 50%; background: #fff; animation: opad 9s linear infinite; }
@@ -177,4 +180,4 @@ main { flex: 1; background: linear-gradient(var(--trawa), var(--trawa-dol)); pad
   .znaczek { top: 5px; left: 5px; padding: 0 8px; border-width: 2px; font-size: 13px; }
 }
 @media (max-width: 339px) { #gry li { flex-basis: 100%; } }
-@media (prefers-reduced-motion: reduce) { .opad { display: none; } .gra { transition: none; } .zwierzaki .hop, .okazja { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .opad { display: none; } .gra { transition: none; } .zwierzaki .hop, .okazja, .slonce.wschodzi { animation: none; } }

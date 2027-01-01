@@ -11,13 +11,38 @@
   <meta property="og:description" content="Gry i aplikacje do wspólnej zabawy i nauki.">
   <meta property="og:image" content="https://kezman9.github.io/ikony/podglad.png">
   <meta property="og:locale" content="pl_PL">
-  <meta name="theme-color" content="#8fd3ff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#101b3d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#8fd3ff">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/ikony/ikona.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/ikony/ikona-180.png">
   <link rel="preload" href="/czcionki/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styl.css">
+  <script>
+    // Dzień i noc. Domyślnie według ustawień urządzenia, dotknięcie słońca lub księżyca zmienia na przeciwny.
+    // Wybór trwa do zamknięcia karty (także po powrocie z gry), potem znów decyduje urządzenie.
+    {
+      const KLUCZ = 'polana:tryb';
+      const ciemne = matchMedia('(prefers-color-scheme: dark)');
+      const wybor = () => { try { return sessionStorage.getItem(KLUCZ); } catch { return null; } };
+      const ustaw = (tryb) => {
+        document.documentElement.dataset.tryb = tryb;
+        document.querySelector('meta[name="theme-color"]').content = tryb === 'noc' ? '#101b3d' : '#8fd3ff';
+      };
+      const wedlugUrzadzenia = () => ustaw(wybor() ?? (ciemne.matches ? 'noc' : 'dzien'));
+      wedlugUrzadzenia();
+      ciemne.addEventListener('change', wedlugUrzadzenia);
+      document.addEventListener('click', (e) => {
+        const tarcza = e.target.closest('.slonce');
+        if (!tarcza) return;
+        const tryb = document.documentElement.dataset.tryb === 'noc' ? 'dzien' : 'noc';
+        try { sessionStorage.setItem(KLUCZ, tryb); } catch { /* tryb prywatny: wybór tylko na tej stronie */ }
+        ustaw(tryb);
+        tarcza.classList.remove('wschodzi');
+        void tarcza.offsetWidth; // wznawia animację przy szybkim klikaniu
+        tarcza.classList.add('wschodzi');
+      });
+    }
+  </script>
   <script>
     // Pora roku według miesiąca, ustawiana przed pierwszym rysowaniem. Podgląd innej: /?pora=jesien, innego dnia: /?dzien=02-17
     {
@@ -31,24 +56,24 @@
 </head>
 <body>
   <header>
-    <div class="niebo" aria-hidden="true">
-      <svg class="gwiazdy" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice">
+    <div class="niebo">
+      <svg aria-hidden="true" class="gwiazdy" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice">
         <path d="M90 60h0M210 130h0M330 40h0M420 100h0M560 28h0M640 150h0M760 70h0M850 130h0M930 36h0M1090 150h0M1150 50h0M30 160h0M500 170h0"/>
       </svg>
-      <i class="slonce"></i>
-      <svg class="chmury" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice">
+      <button type="button" class="slonce" aria-label="Przełącz dzień i noc"></button>
+      <svg aria-hidden="true" class="chmury" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice">
         <path d="M130 120a34 34 0 0 1 8-67 50 50 0 0 1 94-8 38 38 0 0 1 52 34 21 21 0 0 1-4 41Z"/>
         <path d="M850 84a24 24 0 0 1 6-47 36 36 0 0 1 68-6 27 27 0 0 1 37 25 14 14 0 0 1-3 28Z"/>
       </svg>
-      <svg class="las daleki" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice"><path id="las-daleki"/></svg>
-      <svg class="las bliski" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice"><path id="las-bliski"/><path id="snieg-na-lesie"/></svg>
-      <svg class="pagorek" viewBox="0 0 1600 200" preserveAspectRatio="none"><path d="M0 80Q400 0 860 54T1600 40V200H0Z"/></svg>
-      <svg class="kwiaty" viewBox="0 0 1600 110" preserveAspectRatio="xMidYMax slice">
+      <svg aria-hidden="true" class="las daleki" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice"><path id="las-daleki"/></svg>
+      <svg aria-hidden="true" class="las bliski" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice"><path id="las-bliski"/><path id="snieg-na-lesie"/></svg>
+      <svg aria-hidden="true" class="pagorek" viewBox="0 0 1600 200" preserveAspectRatio="none"><path d="M0 80Q400 0 860 54T1600 40V200H0Z"/></svg>
+      <svg aria-hidden="true" class="kwiaty" viewBox="0 0 1600 110" preserveAspectRatio="xMidYMax slice">
         <path stroke="#fff" d="M60 60h0M330 84h0M520 40h0M905 88h0M1130 50h0M1390 78h0M1545 46h0"/>
         <path stroke="#ff9cc0" d="M150 88h0M420 58h0M610 90h0M985 56h0M1230 86h0M1470 54h0"/>
         <path stroke="#ffe066" d="M240 50h0M690 60h0M820 42h0M1060 84h0M1310 48h0"/>
       </svg>
-      <div class="opad"></div>
+      <div class="opad" aria-hidden="true"></div>
     </div>
     <div class="napis">
       <h1><span class="ukryte">Polana</span><span aria-hidden="true">P</span><span id="litera-o" aria-hidden="true">o</span><span aria-hidden="true">lana</span></h1>
