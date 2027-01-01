@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { okazjaNa, ruchome, STALE, wielkanoc } from '../strona/okazje.js';
+import { okazjaNa, poraRoku, ruchome, sasiedniaOkazja, STALE, wielkanoc } from '../strona/okazje.js';
 import { CZAPKI, RYSUNKI } from '../strona/rysunki.js';
 
 const wszystkie = [...STALE, ...ruchome(2027)];
@@ -40,4 +40,16 @@ test('święta ruchome', () => {
   assert.match(dzien(2027, 9, 13), /Programisty/);
   assert.match(dzien(2028, 9, 12), /Programisty/);
   assert.equal(okazjaNa(new Date(2027, 1, 3)), null);
+});
+
+test('pory roku według miesiąca', () => {
+  const pory = Array.from({ length: 12 }, (_, m) => poraRoku(new Date(2027, m, 1))[0]).join('');
+  assert.equal(pory, 'zzwwwllljjjz');
+});
+
+test('sąsiednia okazja przechodzi przez koniec roku i wraca', () => {
+  const sylwester = new Date(2027, 11, 31);
+  const nowyRok = sasiedniaOkazja(sylwester, 1);
+  assert.equal(nowyRok.toDateString(), new Date(2028, 0, 1).toDateString());
+  assert.equal(sasiedniaOkazja(nowyRok, -1).toDateString(), sylwester.toDateString());
 });

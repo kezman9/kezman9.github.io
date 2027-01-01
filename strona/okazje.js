@@ -160,3 +160,12 @@ export function okazjaNa(data) {
   const [, tekst, rysunek, dodatki] = wpis;
   return { tekst, rysunek, ...dodatki };
 }
+
+export const poraRoku = (data) => ['zima', 'wiosna', 'lato', 'jesien'][Math.floor(((data.getMonth() + 1) % 12) / 3)];
+
+/** Najbliższy inny dzień z okazją: `kierunek` 1 to później, -1 wcześniej. */
+export function sasiedniaOkazja(data, kierunek) {
+  let dzien = przesun(data, kierunek);
+  while (!okazjaNa(dzien)) dzien = przesun(dzien, kierunek);
+  return dzien;
+}

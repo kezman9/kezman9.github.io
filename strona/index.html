@@ -54,19 +54,20 @@
       <h1><span class="ukryte">Polana</span><span aria-hidden="true">P</span><span id="litera-o" aria-hidden="true">o</span><span aria-hidden="true">lana</span></h1>
       <p id="haslo" role="status">W co dziś gramy?</p>
     </div>
-    <div class="zwierzaki" aria-hidden="true">
-      <span class="zwierz" data-glos="krolik"><img src="/zwierzaki/krolik.svg" alt="" width="100" height="100"></span>
-      <span class="zwierz" data-glos="lis"><img src="/zwierzaki/lis.svg" alt="" width="100" height="100"></span>
-      <span class="zwierz" data-glos="sowa"><img src="/zwierzaki/sowa.svg" alt="" width="100" height="100"></span>
-      <span class="zwierz" data-glos="mis"><img src="/zwierzaki/mis.svg" alt="" width="100" height="100"></span>
-      <span class="zwierz" data-glos="jez"><img src="/zwierzaki/jez.svg" alt="" width="100" height="100"></span>
-      <span class="zwierz" data-glos="zaba"><img src="/zwierzaki/zaba.svg" alt="" width="100" height="100"></span>
-      <svg class="kloda" viewBox="0 0 700 90" preserveAspectRatio="none">
+    <div class="zwierzaki">
+      <span class="zwierz" aria-hidden="true" data-glos="krolik"><img src="/zwierzaki/krolik.svg" alt="" width="100" height="100"></span>
+      <span class="zwierz" aria-hidden="true" data-glos="lis"><img src="/zwierzaki/lis.svg" alt="" width="100" height="100"></span>
+      <span class="zwierz" aria-hidden="true" data-glos="sowa"><img src="/zwierzaki/sowa.svg" alt="" width="100" height="100"></span>
+      <span class="zwierz" aria-hidden="true" data-glos="mis"><img src="/zwierzaki/mis.svg" alt="" width="100" height="100"></span>
+      <span class="zwierz" aria-hidden="true" data-glos="jez"><img src="/zwierzaki/jez.svg" alt="" width="100" height="100"></span>
+      <span class="zwierz" aria-hidden="true" data-glos="zaba"><img src="/zwierzaki/zaba.svg" alt="" width="100" height="100"></span>
+      <svg class="kloda" aria-hidden="true" viewBox="0 0 700 90" preserveAspectRatio="none">
         <path class="kora" d="M20 14H660V80H20Q4 47 20 14Z"/>
         <path class="slad" d="M70 34H210M250 58H400M450 32H560M120 64H180M500 62H610"/>
         <ellipse class="sloj" cx="660" cy="47" rx="24" ry="33"/><ellipse class="slad" cx="660" cy="47" rx="11" ry="17"/>
         <path class="czapa" d="M16 18Q20 4 60 6T180 5T330 7T480 4T600 6T664 14Q650 24 610 20T520 25T420 19T300 26T190 20T90 25T16 18Z"/>
       </svg>
+      <button type="button" id="sloje" aria-label="Podróż w czasie" aria-expanded="false" aria-controls="podroz"></button>
     </div>
   </header>
 
@@ -76,6 +77,17 @@
     <p id="blad" hidden>Nie udało się wczytać listy gier. Sprawdź internet i odśwież stronę.</p>
     <noscript><p>Aby zobaczyć listę gier, włącz w przeglądarce JavaScript.</p></noscript>
   </main>
+
+  <section id="podroz" aria-labelledby="podroz-tytul" tabindex="-1" hidden>
+    <h2 id="podroz-tytul">Podróż w czasie</h2>
+    <button type="button" id="podroz-zamknij" aria-label="Zamknij i wróć do dziś">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <input type="date" id="podroz-data" aria-label="Wybierz dzień" min="2000-01-01" max="2099-12-31" required>
+    <button type="button" id="podroz-dzis">Dziś</button>
+    <button type="button" id="podroz-wstecz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Poprzednia okazja</button>
+    <button type="button" id="podroz-dalej">Następna okazja<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </section>
 
   <script type="module" src="/app.js"></script>
 </body>

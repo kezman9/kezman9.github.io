@@ -1,7 +1,7 @@
 // Rysuje kafelki z games.json. Żeby dodać grę, nie trzeba zmieniać tego pliku (patrz AGENTS.md).
 import { odezwijSie } from './dzwieki.js';
-import { okazjaNa } from './okazje.js';
-import { czapka, rysunek } from './rysunki.js';
+import './podroz.js';
+import { pokazDzien, zwierzaki } from './scena.js';
 
 const DNI_NOWOSCI = 30;
 const KLUCZ = 'polana:ostatnia'; // wszystkie gry dzielą localStorage tej domeny, stąd przedrostek
@@ -75,49 +75,7 @@ function dzis() {
   const podglad = /^(\d\d)-(\d\d)$/.exec(new URLSearchParams(location.search).get('dzien'));
   return podglad ? new Date(new Date().getFullYear(), podglad[1] - 1, podglad[2]) : new Date();
 }
-const okazja = okazjaNa(dzis());
-const zwierzaki = [...document.querySelectorAll('.zwierz')];
-
-if (okazja) {
-  const haslo = document.getElementById('haslo');
-  const zwykle = haslo.textContent;
-  const guzik = element('button', 'okazja');
-  let powrot;
-  guzik.type = 'button';
-  guzik.setAttribute('aria-label', 'Co dziś za dzień?');
-  guzik.innerHTML = rysunek(okazja.rysunek);
-  const pokaz = (tekst) => {
-    haslo.textContent = tekst;
-    haslo.classList.toggle('odkryte', tekst !== zwykle);
-  };
-  guzik.addEventListener('click', () => {
-    clearTimeout(powrot);
-    if (haslo.classList.contains('odkryte')) return pokaz(zwykle);
-    pokaz(okazja.tekst);
-    zwierzaki.forEach((z, i) => setTimeout(() => z.classList.add('hop'), i * 90));
-    powrot = setTimeout(pokaz, 8000, zwykle);
-  });
-  document.getElementById('litera-o').replaceWith(guzik);
-  if (okazja.czapka) for (const z of zwierzaki) z.insertAdjacentHTML('beforeend', czapka(okazja.czapka));
-}
-
-const KONFETTI = ['#f0485a', '#ffc21f', '#2aa9f0', '#7ed03c', '#c58af0'];
-if (okazja?.pada || document.documentElement.dataset.pora !== 'lato') {
-  document.querySelector('.opad').append(...Array.from({ length: 18 }, (_, i) => {
-    const platek = element('i');
-    platek.style.left = `${(i * 37 + 4) % 100}%`;
-    platek.style.animationDuration = `${8 + ((i * 5) % 7)}s`;
-    if (okazja?.pada === 'konfetti') {
-      platek.className = 'konfetti';
-      platek.style.setProperty('--k', KONFETTI[i % KONFETTI.length]);
-    } else if (okazja?.pada) {
-      platek.className = 'rysowane';
-      platek.innerHTML = rysunek(okazja.pada);
-    }
-    platek.style.animationDelay = `${-((i * 3.7) % 14)}s`;
-    return platek;
-  }));
-}
+pokazDzien(dzis(), { pora: document.documentElement.dataset.pora });
 
 for (const zwierzak of zwierzaki) {
   zwierzak.addEventListener('pointerdown', () => zwierzak.classList.add('hop'));
