@@ -52,7 +52,9 @@ Każda gra ma na ekranie startowym (nie w trakcie gry) przycisk z domkiem: zwyk�
 - Interfejs i dokumentacja po polsku.
 - Cele dotykowe co najmniej 48 px.
 - Wszystkie gry dzielą jedną domenę, a więc `localStorage` i pamięć podręczną. Klucze Polany zaczynają się od `polana:`, a pamięci od `polana-`. Nie usuwaj cudzych.
-- `strona/sw.js` obejmuje zasięgiem całą domenę, więc obsługuje tylko ścieżki Polany. Nowy plik spoza katalogów `obrazki`, `zwierzaki`, `czcionki`, `ikony` dopisz do `STALE`.
+- `strona/sw.js` obejmuje zasięgiem całą domenę, więc obsługuje tylko ścieżki Polany. Każdy nowy plik strony (poza `obrazki/`) dopisz do `STALE`, inaczej nie zadziała bez internetu.
+- Publikacja wpisuje wersję do `sw.js`. Nowa wersja włącza się dopiero po pobraniu całego zestawu plików i wtedy strona sama się odświeża. Nie wracaj do strategii „najpierw sieć” plik po pliku: mieszała wersje i znikała przez to lista gier.
+- `app.js` rysuje listę gier i nie może zależeć od niczego innego. Dodatki ładuje `dodatki.js`.
 - Pora roku zależy od miesiąca (`data-pora` na `<html>`). Każdą obejrzysz przez `/?pora=zima`, `wiosna`, `lato`, `jesien`; kolory są w `styl.css`.
 - Okazje (litera „o” zmienia się w rysunek, jak Google Doodle) są w `strona/okazje.js`, a rysunki 40 × 40 w `strona/rysunki.js`. Nowa okazja to jeden wiersz w `STALE`, w kolejności dat. Datę najpierw potwierdź w źródle. Podgląd: `/?dzien=02-17` albo ukryty panel „Podróż w czasie”, który otwierają słoje na końcu kłody (`strona/podroz.js`).
 - Wygląd danego dnia ustawia `pokazDzien()` w `strona/scena.js`. Musi dać się wołać wielokrotnie i niczego nie zostawiać po poprzednim dniu.

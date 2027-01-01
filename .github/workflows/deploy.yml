@@ -21,6 +21,10 @@ jobs:
         with:
           node-version: 24
       - run: npm test
+      - name: Wpisz wersję do sw.js
+        run: |
+          sed -i "s/const WERSJA = 'lokalna'/const WERSJA = '${GITHUB_SHA::12}'/" strona/sw.js
+          grep -q "const WERSJA = '${GITHUB_SHA::12}'" strona/sw.js
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

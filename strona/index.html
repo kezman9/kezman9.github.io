@@ -89,6 +89,18 @@
     <button type="button" id="podroz-dalej">Następna okazja<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </section>
 
+  <script>
+    // Praca bez internetu i aktualizacje. Kod jest tutaj, a nie w app.js, żeby strona potrafiła
+    // sama się naprawić, gdy przeglądarka poda pliki z różnych wersji.
+    if ('serviceWorker' in navigator) {
+      const byla = Boolean(navigator.serviceWorker.controller);
+      let odswiezono = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (byla && !odswiezono) { odswiezono = true; location.reload(); }
+      });
+      navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(console.error);
+    }
+  </script>
   <script type="module" src="/app.js"></script>
 </body>
 </html>
