@@ -83,24 +83,8 @@
     <button type="button" id="podroz-zamknij" aria-label="Zamknij i wróć do dziś">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    <div class="kiedy">
-      <select id="podroz-dzien" aria-label="Dzień" autocomplete="off"></select>
-      <select id="podroz-miesiac" aria-label="Miesiąc" autocomplete="off">
-        <option>stycznia</option>
-        <option>lutego</option>
-        <option>marca</option>
-        <option>kwietnia</option>
-        <option>maja</option>
-        <option>czerwca</option>
-        <option>lipca</option>
-        <option>sierpnia</option>
-        <option>września</option>
-        <option>października</option>
-        <option>listopada</option>
-        <option>grudnia</option>
-      </select>
-      <button type="button" id="podroz-dzis">Dziś</button>
-    </div>
+    <input type="date" id="podroz-data" aria-label="Wybierz dzień" min="2000-01-01" max="2099-12-31" required>
+    <button type="button" id="podroz-dzis">Dziś</button>
     <button type="button" id="podroz-wstecz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Poprzednia okazja</button>
     <button type="button" id="podroz-dalej">Następna okazja<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </section>
