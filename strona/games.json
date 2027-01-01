@@ -33,5 +33,13 @@
     "opis": "Łamigłówki z cyframi, od łatwych po trudne.",
     "wiek": 8,
     "adres": "https://kezman9.github.io/mojesudoku/"
+  },
+  {
+    "id": "udawacz",
+    "nazwa": "Udawacz",
+    "opis": "Znajdź osobę, która tylko udaje, że zna hasło.",
+    "wiek": 6,
+    "adres": "https://kezman9.github.io/udawacz/",
+    "dodano": "2027-01-01"
   }
 ]
